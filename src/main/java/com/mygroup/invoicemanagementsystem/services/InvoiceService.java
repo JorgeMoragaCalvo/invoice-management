@@ -31,6 +31,9 @@ public class InvoiceService {
         return invoiceRepository.findByNumber(number);
     }
 
+    /**
+     * Returns invoice summaries filtered by normalized status
+     */
     public List<InvoiceSummaryDTO> getInvoiceByStatus(String status){
         String normalized = status.substring(0, 1).toUpperCase() + status.substring(1).toLowerCase();
         if (!VALID_STATUSES.contains(normalized)) {
@@ -40,6 +43,9 @@ public class InvoiceService {
                 .map(InvoiceSummaryDTO::fromEntity).toList();
     }
 
+    /**
+     * Retrieves invoices by payment status after validation
+     */
     public List<InvoiceSummaryDTO> getInvoiceByPayment(String payment){
         String normalized = payment.substring(0, 1).toUpperCase() + payment.substring(1).toLowerCase();
         if (!VALID_PAYMENT_STATUSES.contains(normalized)) {

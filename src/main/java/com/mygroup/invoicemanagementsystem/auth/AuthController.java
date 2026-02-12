@@ -27,6 +27,9 @@ public class AuthController {
         this.jwtService = jwtService;
     }
 
+    /**
+     * Authenticates user; returns JWT token on success
+     */
     @Operation(
             summary = "Login and get JWT token",
             description = "Authenticates user credentials and returns a JWT token for accessing protected endpoints"

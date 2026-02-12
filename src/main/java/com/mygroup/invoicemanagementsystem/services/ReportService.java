@@ -23,6 +23,9 @@ public class ReportService {
         return invoiceRepository.findOverdueReport(thresholdDate);
     }
 
+    /**
+     * Returns payment status summaries with counts and percentages
+     */
     public List<PaymentStatusSummaryDTO> getPaymentStatusSummary() {
         List<Object[]> results = invoiceRepository.findPaymentStatusSummary();
         List<PaymentStatusSummaryDTO> summaries = new ArrayList<>();

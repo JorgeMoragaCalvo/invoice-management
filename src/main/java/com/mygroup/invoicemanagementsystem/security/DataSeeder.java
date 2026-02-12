@@ -19,6 +19,7 @@ public class DataSeeder {
 
     @PostConstruct
     public void seedUsers() {
+        // Creates and persists an admin user if not present
         if (userRepository.findByUsername("admin").isEmpty()) {
             UserEntity admin = new UserEntity();
             admin.setUsername("admin");

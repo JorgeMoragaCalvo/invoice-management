@@ -21,6 +21,7 @@ public class JwtService {
     private long expiration;
 
     public String generateToken(String username) {
+        // Builds signed JWT with username and expiration
         return Jwts.builder()
                 .subject(username)
                 .issuedAt(new Date())

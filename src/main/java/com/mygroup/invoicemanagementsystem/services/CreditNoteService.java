@@ -22,6 +22,9 @@ public class CreditNoteService {
         this.invoiceRepository = invoiceRepository;
     }
 
+    /**
+     * Adds credit note; updates invoice status transactionally
+     */
     @Transactional
     public InvoiceCreditNoteEntity addCreditNote(Integer invoiceNumber, CreditNoteCreateDTO dto) {
         InvoiceEntity invoice = invoiceRepository.findByNumber(invoiceNumber);
